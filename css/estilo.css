@@ -34,27 +34,34 @@ section{position:relative;overflow:hidden}
 #selo{position:absolute;left:49.1%;top:58.7%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:50%;cursor:pointer}
 #selo span{position:absolute;inset:0;border-radius:50%;border:2px solid #fffaf0;animation:pulso 2.4s ease-out infinite}
 @keyframes pulso{0%{transform:scale(.96);opacity:.95}100%{transform:scale(1.28);opacity:0}}
-.convite-dica{position:absolute;left:49.1%;top:73.5%;transform:translateX(-50%);white-space:nowrap;padding:.55em 1.1em;background:rgba(246,242,231,.86);color:var(--verde);font-size:15px;letter-spacing:.06em}
-.abrindo #selo,.abrindo .convite-dica{opacity:0;pointer-events:none;transition:opacity .3s}
-@media (min-aspect-ratio:3/4){.convite-quadro{height:100dvh;width:calc(100dvh*1080/1836)}}
+.abrindo #selo,.abrindo @media (min-aspect-ratio:3/4){.convite-quadro{height:100dvh;width:calc(100dvh*1080/1836)}}
 #site{opacity:0;transition:opacity 1.8s ease}
 #site.visivel{opacity:1}
 
 /* ---------- capa ---------- */
-.capa{min-height:max(calc(735*var(--u)),100svh);background:var(--creme);color:var(--verde);text-transform:uppercase;padding-bottom:calc(100*var(--u))}
-.capa::before,.capa::after{content:"";position:absolute;left:0;right:0;background:url(../img/casamento-flores.png) no-repeat;background-size:calc(1178*var(--u)) auto}
-.capa::before{top:0;height:calc(300*var(--u));background-position:calc(50% + 37.5*var(--u)) calc(-16*var(--u))}
-.capa::after{bottom:0;height:calc(105*var(--u));background-position:calc(50% + 37.5*var(--u)) calc(-541*var(--u))}
-.arco{width:100%;overflow:visible}
+/* a mesma ilustração entra duas vezes: galhos presos no topo, casa e flores presas embaixo.
+   O papel liso do meio se estica conforme o texto, que nunca encosta na casa. */
+.capa{background:#f7ecd6;color:var(--verde);text-transform:uppercase;min-height:100svh;padding-bottom:calc(338*var(--u))}
+.paisagem{position:absolute;inset:0;overflow:hidden}
+.paisagem::before,.paisagem::after{content:"";position:absolute;left:50%;width:calc(470*var(--u));height:calc(705*var(--u));margin-left:calc(-235*var(--u));background:url(../img/casamento-casa.jpg) 0 0/100% 100%}
+.paisagem::before{top:calc(-30*var(--u));-webkit-mask-image:linear-gradient(#000 27%,transparent 50%);mask-image:linear-gradient(#000 27%,transparent 50%)}
+.paisagem::after{bottom:0;-webkit-mask-image:linear-gradient(transparent 34%,#000 52%);mask-image:linear-gradient(transparent 34%,#000 52%)}
+/* véu claro: mais forte atrás do texto, leve sobre a ilustração */
+.capa .coluna{z-index:1}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(246,242,231,.42),rgba(246,242,231,.5) calc(100% - 380*var(--u)),rgba(246,242,231,.22) calc(100% - 250*var(--u)))}
+.arco{width:100%;margin-top:calc(-6*var(--u));overflow:visible}
 .arco text{font:16.4px Corpo,serif;letter-spacing:2.1px;fill:var(--verde)}
-.capa h1{font-family:Script,cursive;color:var(--musgo);text-transform:none;letter-spacing:-.02em;font-size:calc(105.8*var(--u));line-height:calc(127*var(--u));margin-top:calc(3*var(--u))}
+.capa h1{font-family:Script,cursive;color:var(--musgo);text-transform:none;letter-spacing:-.02em;font-size:calc(88*var(--u));line-height:calc(103*var(--u));margin-top:calc(-2*var(--u))}
 .capa h1 span{display:block}
-.capa h1 i{display:block;font-style:normal;font-size:calc(31.2*var(--u));line-height:calc(46*var(--u))}
-.chamada{font-size:calc(12.4*var(--u));line-height:calc(16.5*var(--u));letter-spacing:.12em;margin-top:calc(9*var(--u))}
-.tacas{width:calc(35*var(--u));margin:calc(14*var(--u)) auto}
+.capa h1 i{display:block;font-style:normal;font-size:calc(28*var(--u));line-height:calc(36*var(--u))}
+.chamada{font-size:calc(12.4*var(--u));line-height:calc(16.5*var(--u));letter-spacing:.12em;margin-top:calc(6*var(--u))}
+.tacas{width:calc(33*var(--u));margin:calc(10*var(--u)) auto}
 .data,.endereco{font-size:calc(12*var(--u));line-height:calc(16*var(--u));letter-spacing:.12em}
-.endereco{width:calc(270*var(--u));margin:calc(11*var(--u)) auto calc(14*var(--u))}
-.mapa{font-size:calc(16*var(--u));padding:calc(16*var(--u)) calc(20*var(--u)) calc(12*var(--u))}
+.endereco{width:calc(270*var(--u));margin:calc(9*var(--u)) auto calc(12*var(--u))}
+.mapa{font-size:calc(16*var(--u));padding:calc(15*var(--u)) calc(20*var(--u)) calc(11*var(--u))}
+@media (min-width:600px){.paisagem::before,.paisagem::after{-webkit-mask-composite:source-in;mask-composite:intersect}
+.paisagem::before{-webkit-mask-image:linear-gradient(#000 27%,transparent 50%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(#000 27%,transparent 50%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.paisagem::after{-webkit-mask-image:linear-gradient(transparent 34%,#000 52%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent 34%,#000 52%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
 
 /* ---------- informações ---------- */
 .infos{padding:calc(43*var(--u)) 0 calc(30*var(--u))}
