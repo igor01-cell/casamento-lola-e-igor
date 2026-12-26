@@ -32,9 +32,10 @@ section{position:relative;overflow:hidden}
   width:max(100vw,calc(100dvh*1080/1836));height:max(100dvh,calc(100vw*1836/1080))}
 .convite-quadro video{width:100%;height:100%;object-fit:cover}
 #selo{position:absolute;left:49.1%;top:58.7%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:50%;cursor:pointer}
-#selo span{position:absolute;inset:0;border-radius:50%;border:2px solid #fffaf0;animation:pulso 2.4s ease-out infinite}
+#selo span{position:absolute;inset:0;border-radius:50%;border:3px solid #fffdf7;box-shadow:0 0 12px rgba(132,142,42,.45);animation:pulso 2.4s ease-out infinite}
 @keyframes pulso{0%{transform:scale(.96);opacity:.95}100%{transform:scale(1.28);opacity:0}}
-.abrindo #selo,.abrindo @media (min-aspect-ratio:3/4){.convite-quadro{height:100dvh;width:calc(100dvh*1080/1836)}}
+.abrindo #selo{opacity:0;pointer-events:none;transition:opacity .3s}
+@media (min-aspect-ratio:3/4){.convite-quadro{height:100dvh;width:calc(100dvh*1080/1836)}}
 #site{opacity:0;transition:opacity 1.8s ease}
 #site.visivel{opacity:1}
 
