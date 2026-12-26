@@ -24,6 +24,8 @@
   }
   aplicarConfig();
   api({ acao: 'config' }).then(function (j) {
+    /* endereço trocado na planilha sem link próprio: o mapa acompanha o novo endereço */
+    if (j.config.endereco && j.config.endereco !== CONFIG.endereco && !j.config.linkMapa) { CONFIG.linkMapa = ''; }
     ['data', 'horario', 'endereco', 'linkMapa', 'prazoTexto', 'versos1', 'versos2'].forEach(function (k) {
       if (j.config[k]) { CONFIG[k] = String(j.config[k]); }
     });
