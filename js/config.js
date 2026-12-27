@@ -1,6 +1,7 @@
 /* Valores iniciais. Depois de publicar o Apps Script, a aba "Config" da planilha tem prioridade. */
 var CONFIG = {
   api: 'https://script.google.com/macros/s/AKfycbxjZSBfUOmj8gLN-tkt0krSOPMIbHU35ZNOubmDV5lNlVXXLKxBN2KtHg2S0kcP3k0cyg/exec',  /* URL do Apps Script, terminada em /exec */
+  musica: 'audio/musica.m4a', /* vazio = site sem música e sem botão */
   somNoVideo: false,       /* true = toca o áudio original do vídeo */
   data: '13 de março de 2027',
   horario: 'Das 12h às 16h',

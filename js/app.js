@@ -45,6 +45,7 @@
     site.removeAttribute('inert');
     site.classList.add('visivel');
     seta.hidden = false;
+    if (musica) { som.hidden = false; estadoSom(); }
     observar();
     if (imediato) { convite.remove(); return; }
     convite.classList.add('some');
@@ -54,6 +55,7 @@
     if (abriu) { return; }
     abriu = true;
     convite.classList.add('abrindo');
+    tocar(true);
     if (calmo) { revelar(); return; }
     video.muted = !CONFIG.somNoVideo;
     var p = video.play();
@@ -65,6 +67,31 @@
   video.addEventListener('ended', function () { revelar(); });
   $('#selo').addEventListener('click', abrir);
   if (location.hash === '#site') { site.style.transition = 'none'; revelar(true); }
+
+  /* ---------- música: começa no toque do selo, repete e pausa quando a página sai da tela ---------- */
+  var som = $('#som'), musica = null, querOuvir = true;
+  if (CONFIG.musica && som) { musica = new Audio(CONFIG.musica); musica.loop = true; musica.preload = 'metadata'; }
+  function estadoSom() {
+    var toca = !musica.paused;
+    som.setAttribute('aria-pressed', String(toca));
+    som.setAttribute('aria-label', toca ? 'Pausar a música' : 'Tocar a música');
+  }
+  function tocar(suave) {
+    if (!musica) { return; }
+    musica.volume = suave ? 0 : 0.7;   /* no iPhone o volume é só o do aparelho */
+    var p = musica.play();
+    if (p && p.catch) { p.catch(function () { estadoSom(); }); }
+    if (suave) {
+      var t = setInterval(function () { musica.volume = Math.min(0.7, musica.volume + 0.035); if (musica.volume >= 0.7) { clearInterval(t); } }, 150);
+    }
+  }
+  if (musica) {
+    ['play', 'pause'].forEach(function (e) { musica.addEventListener(e, estadoSom); });
+    som.addEventListener('click', function () { querOuvir = musica.paused; if (querOuvir) { tocar(); } else { musica.pause(); } });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { musica.pause(); } else if (abriu && querOuvir) { tocar(); }
+    });
+  }
 
   /* ---------- seta e entradas suaves ---------- */
   var paradas = $$('[data-parada]');
