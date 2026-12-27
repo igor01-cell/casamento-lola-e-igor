@@ -119,6 +119,12 @@ section{position:relative;overflow:hidden}
 #seta svg{width:24px;margin:auto;animation:desce 1.8s ease-in-out infinite}
 @keyframes desce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 
+/* ---------- música ---------- */
+#som{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;padding:0;border:1px solid var(--musgo);border-radius:50%;background:var(--creme);color:var(--musgo);cursor:pointer}
+#som[hidden]{display:none}
+#som svg{width:24px;margin:auto}
+#som[aria-pressed=true] .mudo,#som[aria-pressed=false] .ondas{display:none}
+
 /* ---------- formulário ---------- */
 dialog{border:1px solid var(--musgo);background:var(--creme);color:var(--musgo);width:min(calc(100vw - 28px),430px);max-height:calc(100dvh - 28px);overflow:auto;padding:52px 22px 28px;text-align:center;font-size:16px;line-height:1.45}
 dialog::backdrop{background:rgba(62,81,60,.72)}
