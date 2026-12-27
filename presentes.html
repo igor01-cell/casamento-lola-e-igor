@@ -4,18 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lista de presentes · Lola &amp; Igor</title>
+<meta name="description" content="Lista de presentes do casamento de Lola e Igor.">
 <meta name="theme-color" content="#f6f2e7">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/estilo.css?v=3">
+<meta property="og:title" content="Lista de presentes · Lola &amp; Igor">
+<meta property="og:image" content="https://igor01-cell.github.io/casamento-lola-e-igor/video/convite.jpg">
+<link rel="stylesheet" href="css/estilo.css?v=4">
+<link rel="stylesheet" href="css/presentes.css?v=1">
 </head>
 <body>
-<main class="creme pagina">
-  <div class="coluna">
-    <div class="rosa"><img src="img/casamento-rosa.png" alt=""></div>
-    <h1 class="script">Lista de presentes</h1>
-    <p>Estamos preparando a nossa lista com carinho. Em breve ela estará aqui!</p>
-    <a class="botao" href="index.html#site">Voltar</a>
-  </div>
+<header class="topo-presentes">
+  <a class="voltar-site" href="index.html#site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar ao convite</a>
+  <div class="rosa"><img src="img/casamento-rosa.png" alt=""></div>
+  <h1 class="script">Lista de presentes</h1>
+  <p>Escolha um presente e como prefere nos dar: comprando onde quiser ou enviando o valor por Pix. Se preferir, ajude na nossa lua de mel com um voucher.</p>
+</header>
+
+<main>
+  <p id="aviso" role="status" hidden></p>
+  <ul id="grade"></ul>
 </main>
+
+<footer class="verde rodape"><p class="script">Lola &amp; Igor</p></footer>
+
+<!-- COMPRAR POR FORA -->
+<dialog id="dlgComprar" aria-labelledby="tComprar">
+  <button class="fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <h2 class="script" id="tComprar">Vou dar este</h2>
+  <div class="resumo"><img alt=""><p><strong></strong><span></span></p></div>
+  <form novalidate>
+    <p>Ao confirmar, o presente fica como esgotado para os outros convidados. A compra é por sua conta, na loja que preferir.</p>
+    <label for="nomeComprar">Seu nome e sobrenome</label>
+    <input id="nomeComprar" autocomplete="name" autocapitalize="words" maxlength="80">
+    <p class="erro" role="alert"></p>
+    <button class="botao" type="submit">Confirmar</button>
+  </form>
+  <div class="feito" hidden>
+    <p role="status">Combinado! Este presente agora é seu para dar. Obrigado pelo carinho!</p>
+    <button class="botao concluir" type="button">Fechar</button>
+  </div>
+</dialog>
+
+<!-- PIX -->
+<dialog id="dlgPix" aria-labelledby="tPix">
+  <button class="fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <h2 class="script" id="tPix">Presente por Pix</h2>
+  <div class="resumo"><img alt=""><p><strong></strong><span></span></p></div>
+  <p class="semPix" hidden>O Pix ainda não está disponível. Tente de novo mais tarde ou fale com os noivos.</p>
+  <div class="comPix">
+    <div id="qr" role="img" aria-label="QR Code do Pix"></div>
+    <p>O valor já vem preenchido. Leia o QR Code no app do seu banco ou copie o código e use o Pix Copia e Cola.</p>
+    <button class="botao" id="copiar" type="button">Copiar código</button>
+    <textarea id="codigo" readonly rows="5" aria-label="Código Pix Copia e Cola"></textarea>
+    <form novalidate>
+      <label for="nomePix">Já fez o Pix? Conte quem é você</label>
+      <input id="nomePix" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Nome e sobrenome">
+      <p class="erro" role="alert"></p>
+      <button class="botao claro" type="submit">Avisar os noivos</button>
+    </form>
+  </div>
+  <div class="feito" hidden>
+    <p role="status">Aviso enviado. Obrigado pelo carinho!</p>
+    <button class="botao concluir" type="button">Fechar</button>
+  </div>
+</dialog>
+
+<script src="js/config.js?v=2"></script>
+<script src="js/qrcode.js?v=1"></script>
+<script src="js/presentes-dados.js?v=1"></script>
+<script src="js/presentes.js?v=1"></script>
 </body>
 </html>
